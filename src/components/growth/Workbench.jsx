@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '../Icons'
 import '../../styles/growth-preview.css'
@@ -8,6 +8,27 @@ import Projects from '../growth-preview/Projects'
 import Weekly from '../growth-preview/Weekly'
 import CheckinCalendar from './CheckinCalendar'
 import { applyStateChanges } from '../../lib/growthState'
+import { loadWebFont } from '../../lib/theme'
+
+// 今日的感想：中文日期 + 每天换一句引子
+const CN_NUM = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十']
+const cnNum = (n) =>
+  n <= 10 ? CN_NUM[n] : n < 20 ? '十' + CN_NUM[n - 10] : CN_NUM[Math.floor(n / 10)] + '十' + (n % 10 ? CN_NUM[n % 10] : '')
+const cnDate = (iso) => {
+  const [, m, d] = iso.split('-').map(Number)
+  const w = '日一二三四五六'[new Date(iso + 'T12:00:00').getDay()]
+  return `${cnNum(m)}月${cnNum(d)}日 · 星期${w}`
+}
+const FEEL_LINES = [
+  '把今天轻轻放下之前，写几句给自己。',
+  '心里有什么，就让它落在纸上。',
+  '不必有结论，此刻的感受就很好。',
+  '今天的你，想对自己说些什么？',
+  '慢一点也没关系，写下来就算数。',
+  '那些说不出口的，可以先说给自己听。',
+  '晚风、情绪、一闪而过的念头，都值得被记住。',
+]
+const feelLine = (iso) => FEEL_LINES[Number(iso.replaceAll('-', '')) % FEEL_LINES.length]
 export default function GrowthWorkbench({
   data,
   onChange,
@@ -35,6 +56,9 @@ export default function GrowthWorkbench({
   })
   const [filter, setFilter] = useState('全部')
   const [win, setWin] = useState('')
+  useEffect(() => {
+    loadWebFont('wenkai')
+  }, [])
   const [notice, setNotice] = useState('')
   const [undo, setUndo] = useState(null)
   const [storageError, setStorageError] = useState(false)
@@ -448,14 +472,12 @@ export default function GrowthWorkbench({
                   </label>
                 ))}
               </section>
-              <section className="gw-card">
-                <div className="gw-section-head">
-                  <div>
-                    <h2>今日的感想</h2>
-                    <p>今天的心情，或者想对自己说的话。</p>
-                  </div>
-                  <span className="gw-small-tag">写给自己</span>
-                </div>
+              <section className="gw-card gw-feel">
+                <header className="gw-feel-head">
+                  <span className="gw-feel-date">{cnDate(date)}</span>
+                  <h2>今日的感想</h2>
+                  <p>{feelLine(date)}</p>
+                </header>
                 <form onSubmit={saveWin}>
                   <label className="gw-sr" htmlFor="gw-win">
                     今日的感想
@@ -463,15 +485,15 @@ export default function GrowthWorkbench({
                   <textarea
                     id="gw-win"
                     readOnly={!canWrite}
-                    placeholder="今天的心情怎么样？有什么想对自己说的……"
+                    placeholder="今天的心情，像什么天气？"
                     value={win}
                     onChange={(e) => setWin(e.target.value)}
                     maxLength={10000}
                   />
-                  <div className="gw-form-bottom">
-                    <span>想到哪写到哪，不用组织语言。</span>
+                  <div className="gw-feel-bottom">
+                    <span>只写给自己看，会加密保存。</span>
                     <button
-                      className="gw-primary"
+                      className="gw-feel-save"
                       disabled={!canWrite || !win.trim()}
                     >
                       收进今天
@@ -615,7 +637,10 @@ export default function GrowthWorkbench({
             </div>
             <div className="gw-wins">
               {data.wins.map((w, i) => (
-                <article className="gw-card" key={i}>
+                <article
+                  className={`gw-card${w.project === '今日感想' ? ' gw-feel-entry' : ''}`}
+                  key={i}
+                >
                   <div className="gw-section-head">
                     <span className="gw-small-tag">
                       {w.project}

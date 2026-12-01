@@ -1230,3 +1230,138 @@
     min-width: 0;
   }
 }
+
+/* 今日的感想：像一页信纸，留给细腻的文字 */
+.gw-feel {
+  --feel-paper: #fbf7ee;
+  --feel-ink: #3d3a33;
+  --feel-muted: #8a8172;
+  --feel-rule: rgba(160, 140, 110, 0.18);
+  --feel-accent: #9a6b4f;
+  background: var(--feel-paper);
+  border-color: #ebe2d0;
+  padding: 36px 40px 28px;
+  color: var(--feel-ink);
+}
+.gw-feel-head {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.gw-feel-date {
+  display: block;
+  font-family: var(--font-wenkai);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: var(--feel-muted);
+}
+.gw-feel-head h2 {
+  font-family: var(--font-wenkai);
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: 0.12em;
+  margin: 8px 0 6px;
+  color: var(--feel-ink);
+}
+.gw-feel-head h2::after {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 1px;
+  margin: 12px auto 0;
+  background: var(--feel-accent);
+  opacity: 0.5;
+}
+.gw-feel-head p {
+  font-family: var(--font-wenkai);
+  font-size: 15px;
+  color: var(--feel-muted);
+  margin: 10px 0 0;
+}
+.gw .gw-feel textarea {
+  display: block;
+  width: 100%;
+  min-height: 256px;
+  border: 0;
+  border-radius: 0;
+  padding: 0 4px;
+  background-color: transparent;
+  background-image: linear-gradient(transparent calc(2.2em - 1px), var(--feel-rule) calc(2.2em - 1px));
+  background-size: 100% 2.2em;
+  background-attachment: local;
+  font-family: var(--font-wenkai);
+  font-size: 17px;
+  line-height: 2.2em;
+  letter-spacing: 0.04em;
+  color: var(--feel-ink);
+  resize: vertical;
+}
+.gw .gw-feel textarea::placeholder {
+  color: var(--feel-muted);
+  opacity: 0.75;
+}
+.gw .gw-feel textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.gw-feel-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  font-family: var(--font-wenkai);
+  font-size: 14px;
+  color: var(--feel-muted);
+}
+.gw .gw-feel-save {
+  border: 1px solid var(--feel-accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--feel-accent);
+  padding: 6px 22px;
+  min-height: 36px;
+  font-family: var(--font-wenkai);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.gw .gw-feel-save:hover:not(:disabled) {
+  background: var(--feel-accent);
+  color: var(--feel-paper);
+}
+.gw .gw-feel-save:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.gw-feel-entry {
+  background: #fbf7ee;
+  border-color: #ebe2d0;
+}
+.gw-wins .gw-feel-entry > p {
+  font-family: var(--font-wenkai);
+  font-size: 16px;
+  line-height: 2;
+  color: #3d3a33;
+}
+[data-theme='dark'] .gw-feel,
+[data-theme='dark'] .gw-feel-entry {
+  --feel-paper: #26241f;
+  --feel-ink: #ece5d6;
+  --feel-muted: #b3a891;
+  --feel-rule: rgba(236, 229, 214, 0.1);
+  --feel-accent: #d4a985;
+  background: var(--feel-paper);
+  border-color: #3b372e;
+}
+[data-theme='dark'] .gw-wins .gw-feel-entry > p {
+  color: #ece5d6;
+}
+[data-theme='dark'] .gw .gw-feel textarea {
+  border: 0;
+}
+@media (max-width: 700px) {
+  .gw-feel {
+    padding: 28px 20px 22px;
+  }
+}
