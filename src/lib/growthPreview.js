@@ -220,5 +220,5 @@ export function previewDigest(data, week, {previewMode=true}={}) {
     /有记录：\d+\/7 天/,
     `有记录：${recorded}/7 天`,
   );
-  return `${previewMode ? "> 独立预览导出：只含本机示例/测试记录，不是正式私密数据。\n" : ""}> 请仅依据有记录的内容复盘；缺失日期标为无记录，不推断未记录的学习，也不把未完成任务当作成果。\n\n${digest}${captured ? `\n## 本周成果速记\n${captured}\n` : ""}`;
+  return `${previewMode ? "> 独立预览导出：只含本机示例/测试记录，不是正式私密数据。\n" : ""}> 请仅依据有记录的内容复盘；缺失日期标为无记录，不推断未记录的学习，也不把未完成任务当作成果。\n\n${digest}${captured ? `\n## 本周感想与成果速记\n${captured}\n` : ""}`;
 }
