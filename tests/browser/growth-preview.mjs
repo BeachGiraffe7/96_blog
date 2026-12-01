@@ -217,9 +217,9 @@ try {
   await page.getByRole("button", { name: "保存项目", exact: true }).click();
   await nav("今日行动").click();
   await shot("mobile-today");
-  await page.getByLabel("今日成果", { exact: true }).fill("QA：成果归档");
-  await page.getByRole("button", { name: "留下这一步" }).click();
-  await nav("成果记录").click();
+  await page.getByLabel("今日的感想", { exact: true }).fill("QA：成果归档");
+  await page.getByRole("button", { name: "收进今天" }).click();
+  await nav("感想记录").click();
   await page.getByText("QA：成果归档", { exact: true }).waitFor();
   await shot("mobile-archive");
   await nav("长期项目").click();

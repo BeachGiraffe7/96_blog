@@ -44,7 +44,7 @@ export function applyStateChanges(
       k,
       before[k],
       after[k],
-      k === 'projects' ? '长期项目' : k === 'wins' ? '成果记录' : '状态',
+      k === 'projects' ? '长期项目' : k === 'wins' ? '感想记录' : '状态',
       check,
     )
   for (const section of ['days', 'weekly']) {

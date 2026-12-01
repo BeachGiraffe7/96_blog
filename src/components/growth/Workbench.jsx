@@ -88,9 +88,9 @@ export default function GrowthWorkbench({
     commit(
       {
         ...data,
-        wins: [{ text: win.trim(), project: '每日成果', date }, ...data.wins],
+        wins: [{ text: win.trim(), project: '今日感想', date }, ...data.wins],
       },
-      '成果已保存在本机预览中',
+      '感想已保存在本机预览中',
     )
     setWin('')
   }
@@ -161,7 +161,7 @@ export default function GrowthWorkbench({
             ['today', '今日行动'],
             ['projects', '长期项目'],
             ['review', '每周复盘'],
-            ['archive', '成果记录'],
+            ['archive', '感想记录'],
           ].map(([key, label]) => (
             <button
               key={key}
@@ -451,30 +451,30 @@ export default function GrowthWorkbench({
               <section className="gw-card">
                 <div className="gw-section-head">
                   <div>
-                    <h2>今天留下了什么？</h2>
-                    <p>一句结论、一次突破，或一个没想通的问题。</p>
+                    <h2>今日的感想</h2>
+                    <p>今天的心情，或者想对自己说的话。</p>
                   </div>
-                  <span className="gw-small-tag">成果速记</span>
+                  <span className="gw-small-tag">写给自己</span>
                 </div>
                 <form onSubmit={saveWin}>
                   <label className="gw-sr" htmlFor="gw-win">
-                    今日成果
+                    今日的感想
                   </label>
                   <textarea
                     id="gw-win"
                     readOnly={!canWrite}
-                    placeholder="例如：定位了识别不稳定的原因，下一步固定光照再试。"
+                    placeholder="今天的心情怎么样？有什么想对自己说的……"
                     value={win}
                     onChange={(e) => setWin(e.target.value)}
-                    maxLength={2000}
+                    maxLength={10000}
                   />
                   <div className="gw-form-bottom">
-                    <span>不必写成一篇文章。</span>
+                    <span>想到哪写到哪，不用组织语言。</span>
                     <button
                       className="gw-primary"
                       disabled={!canWrite || !win.trim()}
                     >
-                      留下这一步
+                      收进今天
                     </button>
                   </div>
                 </form>
@@ -608,9 +608,9 @@ export default function GrowthWorkbench({
         {tab === 'archive' && (
           <main className="gw-tab-content">
             <div className="gw-tab-heading">
-              <h2>把做过的事，变成带得走的积累。</h2>
+              <h2>写给自己的话，都收在这里。</h2>
               <p>
-                从今日速记汇聚到这里。未来可进一步关联笔记、文章和实验文件。
+                每天的感想按日期留在这里；以前记下的成果也还在。
               </p>
             </div>
             <div className="gw-wins">
@@ -648,12 +648,12 @@ export default function GrowthWorkbench({
             </div>
             {!data.wins.length && (
               <div className="gw-card gw-empty">
-                还没有留下成果。
+                还没有写下感想。
                 <button
                   className="gw-text-button"
                   onClick={() => setTab('today')}
                 >
-                  去记录今天的一步 →
+                  去写今天的感想 →
                 </button>
               </div>
             )}
